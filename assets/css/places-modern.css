@@ -1,0 +1,683 @@
+/* ============================================================
+   Places — modern design layer (2026)   [PM-BUILD-2]
+   A clean, airy travel-guide refresh over the existing markup.
+   Loaded LAST so it wins. No markup changes. Self-hosted only.
+   ============================================================ */
+
+:root {
+  --accent: #0ea5e9;          /* airy sky blue */
+  --accent-dark: #0284c7;
+  --accent-light: #38bdf8;
+  --ink: #17212e;             /* body text */
+  --muted: #5b6b7d;
+  --faint: #8a97a6;
+  --line: #e6ebf1;
+  --line-strong: #d7dee7;
+  --panel: #f3f7fb;           /* light section / half-panel */
+  --footer-bg: #0f1a27;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16,32,54,.05), 0 8px 24px rgba(16,32,54,.06);
+  --shadow-hover: 0 18px 40px rgba(16,32,54,.14);
+  --maxw: 1160px;
+}
+
+/* ---------- base ---------- */
+body {
+  font-family: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.65;
+}
+a { transition: color .18s ease; }
+::selection { background: var(--accent); color: #fff; }
+::-moz-selection { background: var(--accent); color: #fff; }
+.container { max-width: var(--maxw); }
+
+/* tighten the theme's very-tall section rhythm a touch */
+.probootstrap_section { padding: 5.5em 0; }
+.probootstrap_section.bg-light { background: var(--panel) !important; }
+
+/* ---------- navbar ---------- */
+.probootstrap_navbar .navbar-brand {
+  letter-spacing: .28em; font-weight: 600; color: #fff;
+}
+.probootstrap_navbar .nav-item .nav-link {
+  color: rgba(255,255,255,.82) !important; font-weight: 500;
+  position: relative;
+}
+.probootstrap_navbar .nav-item .nav-link:hover,
+.probootstrap_navbar .nav-item.active .nav-link,
+.probootstrap_navbar .nav-item .nav-link.active { color: #fff !important; }
+@media (min-width: 992px) {
+  .probootstrap_navbar .nav-item .nav-link::after {
+    content: ""; position: absolute; left: 1em; right: 1em; bottom: .85em; height: 2px;
+    background: var(--accent-light); border-radius: 2px;
+    transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+  }
+  .probootstrap_navbar .nav-item:hover .nav-link::after,
+  .probootstrap_navbar .nav-item.active .nav-link::after,
+  .probootstrap_navbar .nav-item .nav-link.active::after { transform: scaleX(1); }
+}
+.probootstrap_navbar.scrolled {
+  background: rgba(15,26,39,.92) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(9,15,25,.28);
+}
+
+/* ---------- hero cover ---------- */
+.probootstrap-cover { padding: 8em 0 6em; }
+.probootstrap-cover .overlay {
+  background: linear-gradient(165deg, rgba(11,20,33,.58) 0%, rgba(10,26,46,.46) 45%, rgba(6,14,26,.72) 100%) !important;
+}
+.probootstrap-cover > .container > .row { padding: 4.5em 0; }
+.probootstrap-cover h2.heading { letter-spacing: -.015em; text-shadow: 0 2px 24px rgba(0,0,0,.28); }
+.probootstrap-cover .lead { color: rgba(255,255,255,.82) !important; }
+.probootstrap-cover .lead a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* hero search form → softer, rounder card */
+.probootstrap-form {
+  border-radius: var(--radius); box-shadow: var(--shadow-hover);
+  padding: 36px !important;
+}
+.probootstrap-form .form-control,
+.probootstrap-form .form-select {
+  border-radius: var(--radius-sm) !important; border: 1px solid var(--line-strong) !important;
+}
+.probootstrap-form .form-control:focus,
+.probootstrap-form .form-select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(14,165,233,.15) !important;
+}
+.probootstrap-form .form-group label { color: var(--muted); letter-spacing: .08em; }
+
+/* ---------- buttons ---------- */
+.btn { border-radius: 50px; font-weight: 500; letter-spacing: .12em; }
+.btn.btn-primary,
+.btn-primary { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+.btn.btn-primary:hover, .btn.btn-primary:focus, .btn.btn-primary:active,
+.btn-primary:hover, .btn-primary:focus {
+  background: var(--accent-dark) !important; border-color: var(--accent-dark) !important;
+  box-shadow: 0 8px 22px rgba(14,165,233,.28) !important;
+}
+.btn-block { display: block; width: 100%; }   /* BS5 dropped .btn-block */
+
+/* ---------- section headings + accent underline ---------- */
+.probootstrap-section-heading {
+  font-size: clamp(1.85rem, 2.5vw, 2.35rem); font-weight: 400 !important;
+  letter-spacing: -.01em; color: var(--ink);
+}
+.border-bottom:after {
+  background: var(--accent) !important; width: 64px !important; height: 3px !important;
+  border-radius: 3px;
+}
+
+/* ---------- city-guide thumbnails → gradient-caption photo cards ---------- */
+.probootstrap-thumbnail {
+  position: relative; display: block; border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3;
+  opacity: 1 !important;
+}
+.probootstrap-thumbnail img {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  object-fit: cover; z-index: 0 !important;
+  transition: transform .55s ease !important; box-shadow: none !important;
+}
+.probootstrap-thumbnail:hover img { transform: scale(1.07) !important; }
+.probootstrap-thumbnail::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(8,16,28,.86) 0%, rgba(8,16,28,.22) 46%, rgba(8,16,28,0) 72%);
+}
+.probootstrap-thumbnail .probootstrap-text,
+.probootstrap-thumbnail > h3 {
+  position: absolute !important; left: 0; right: 0; bottom: 0 !important; z-index: 2;
+  margin: 0 !important; padding: 16px 18px 15px; text-align: left;
+  opacity: 1 !important; visibility: visible !important;
+}
+.probootstrap-thumbnail h3 {
+  color: #fff !important; font-size: 1.3rem; font-weight: 500 !important;
+  margin: 0 !important; letter-spacing: .005em; text-shadow: 0 1px 10px rgba(0,0,0,.35);
+  opacity: 1 !important; visibility: visible !important; bottom: 0 !important;
+}
+
+/* ---------- split half sections ---------- */
+.probootstrap-section-half .probootstrap-text { background: var(--panel); }
+.probootstrap-section-half .probootstrap-text .probootstrap-inner { padding: 5.5em; }
+.probootstrap-section-half .probootstrap-text h2.heading { color: var(--ink); letter-spacing: -.01em; }
+.probootstrap-section-half .probootstrap-text p { color: var(--muted); }
+@media (max-width: 991px) {
+  .probootstrap-section-half .probootstrap-text .probootstrap-inner { padding: 3em; }
+}
+
+/* ---------- media / service / news cards ---------- */
+.probootstrap-media {
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+  background: #fff; transition: box-shadow .25s ease, transform .25s ease;
+}
+.probootstrap-media:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.probootstrap-media .probootstrap-media-image { transition: transform .55s ease; }
+.probootstrap-media:hover .probootstrap-media-image { transform: scale(1.06); }
+.probootstrap-media.d-block img { transition: transform .55s ease; }
+.probootstrap-media.d-block { display: block; }
+.probootstrap-media.d-block:hover img { transform: scale(1.05); }
+.probootstrap-media .media-body { padding: 1.8em !important; }
+.probootstrap-media .media-body h5 { font-weight: 500 !important; color: var(--ink); letter-spacing: -.005em; }
+.probootstrap-media .media-body p { color: var(--muted); }
+.probootstrap-media .media-body > span.text-uppercase {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .12em;
+  color: var(--accent-dark); margin-bottom: 6px;
+}
+.probootstrap-media .media-body a { color: var(--accent-dark); font-weight: 500; }
+.probootstrap-media .media-body a:hover { color: var(--accent); }
+
+/* ---------- landmark icon slides (owl → scroll-snap) ---------- */
+.owl-carousel .probootstrap-slide {
+  border: 1px solid var(--line) !important; border-radius: var(--radius);
+  background: #fff; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.owl-carousel .probootstrap-slide:hover,
+.owl-carousel .probootstrap-slide:focus {
+  border-color: transparent !important; box-shadow: var(--shadow-hover) !important;
+}
+.owl-carousel .probootstrap-slide span { color: var(--ink); }
+.owl-carousel .probootstrap-slide:hover span,
+.owl-carousel .probootstrap-slide:focus span { color: var(--accent) !important; }
+.owl-carousel .probootstrap-slide em { color: var(--muted); }
+.owl-carousel .owl-dots .owl-dot.active { background: var(--accent); }
+
+/* ---------- testimonial ---------- */
+#section-feature-testimonial blockquote { position: relative; }
+#section-feature-testimonial blockquote p.lead {
+  font-size: 1.28rem; line-height: 1.7; color: #2b3846;
+}
+#section-feature-testimonial .probootstrap-author img {
+  border: 3px solid #fff; box-shadow: 0 6px 18px rgba(16,32,54,.16);
+}
+#section-feature-testimonial .probootstrap-author .probootstrap-name { color: var(--ink) !important; }
+#section-feature-testimonial .probootstrap-author .probootstrap-title { color: var(--accent-dark) !important; }
+
+/* ---------- contact ---------- */
+.probootstrap-contact-details li > span { color: var(--accent-dark) !important; font-weight: 600 !important; }
+.probootstrap-contact-details li { color: var(--muted); }
+.probootstrap-form .form-control:hover { border-color: var(--accent-light) !important; }
+
+/* ---------- footer → polished dark ---------- */
+footer.probootstrap_section {
+  background: var(--footer-bg) !important; color: #b7c4d2;
+  padding: 4.5em 0 2.2em !important;
+}
+.probootstrap-border-top { border-top: 0 !important; }
+footer.probootstrap_section h3 {
+  color: #fff !important; font-weight: 600 !important; font-size: 1rem !important;
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1.1em !important;
+}
+footer.probootstrap_section a { color: #9db0c2; }
+footer.probootstrap_section a:hover { color: var(--accent-light); }
+footer.probootstrap_section ul li { margin-bottom: .45em; }
+footer.probootstrap_section .row.pt-5 {
+  border-top: 1px solid rgba(255,255,255,.09); margin-top: 1.2em; padding-top: 2em !important;
+}
+footer.probootstrap_section .row.pt-5 p,
+footer.probootstrap_section small { color: #7f8ea0; }
+footer.probootstrap_section .row.pt-5 a { color: #9db0c2; text-decoration: underline; text-underline-offset: 2px; }
+footer.probootstrap_section .row.pt-5 a:hover { color: var(--accent-light); }
+
+/* ---------- reveal guard (probootstrap-animate) ---------- */
+.probootstrap-animated { opacity: 1 !important; visibility: visible !important; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 767.98px) {
+  .probootstrap_section { padding: 3.5em 0; }
+  .probootstrap-cover > .container > .row { padding: 2.5em 0; }
+  .probootstrap-thumbnail { aspect-ratio: 16 / 10; }
+}
+
+/* ============================================================
+   Tallinn Explorer homepage
+   Scoped to body.home-tallinn so other pages keep their look.
+   Palette: deep navy, warm cream, muted amber.
+   ============================================================ */
+.home-tallinn {
+  --navy: #14243c;
+  --navy-deep: #0d182b;
+  --cream: #f6f1e6;
+  --cream-deep: #ebe3d2;
+  --amber: #a8844a;
+  --amber-bright: #e4c98a;
+  --ink: #1c2430;
+  --muted: #5c564c;
+  --line: #e4dccb;
+  background: var(--cream);
+  color: var(--ink);
+}
+.home-tallinn .skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 2000;
+  padding: .6rem 1rem;
+  background: var(--amber-bright);
+  color: var(--navy-deep);
+  font-weight: 600;
+  transform: translateY(-120%);
+}
+.home-tallinn .skip-link:focus {
+  transform: translateY(.6rem);
+}
+.home-tallinn a:focus-visible,
+.home-tallinn button:focus-visible {
+  outline: 3px solid var(--amber-bright);
+  outline-offset: 3px;
+}
+
+.home-tallinn .probootstrap_navbar,
+.home-tallinn .probootstrap_navbar.scrolled {
+  background: rgba(13, 24, 43, .96) !important;
+}
+.home-tallinn .probootstrap_navbar .navbar-brand {
+  letter-spacing: .12em;
+  font-size: 1rem;
+  color: var(--cream) !important;
+}
+.home-tallinn .probootstrap_navbar .nav-item .nav-link {
+  font-size: 13px;
+  color: rgba(246, 241, 230, .86) !important;
+}
+@media (min-width: 992px) {
+  .home-tallinn .probootstrap_navbar .nav-item .nav-link::after {
+    background: var(--amber-bright);
+  }
+}
+
+.home-tallinn .probootstrap-cover {
+  padding: 7.5rem 0 3.5rem;
+  color: var(--cream);
+}
+.home-tallinn .probootstrap-cover .overlay {
+  z-index: 0;
+  background: linear-gradient(105deg, rgba(8, 16, 32, .9) 0%, rgba(16, 30, 54, .8) 48%, rgba(10, 18, 32, .62) 100%) !important;
+}
+.home-tallinn .probootstrap-cover > .container {
+  position: relative;
+  z-index: 1;
+}
+.home-tallinn .probootstrap-cover > .container > .row {
+  padding: 1.5rem 0 2.25rem;
+}
+.home-tallinn .probootstrap-cover h1.heading {
+  color: #fff;
+  font-size: clamp(2.05rem, 4.6vw, 3.45rem);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .28);
+  max-width: 16ch;
+}
+.home-tallinn .hero-kicker {
+  margin-bottom: .8rem;
+  color: var(--amber-bright);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.home-tallinn .probootstrap-cover .lead {
+  color: rgba(246, 241, 230, .92) !important;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 38rem;
+}
+.home-tallinn .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.home-tallinn .hero-actions .btn {
+  margin: 0;
+}
+.home-tallinn .btn.btn-primary,
+.home-tallinn .btn-primary {
+  background: var(--amber) !important;
+  border-color: var(--amber) !important;
+  color: #1a140c !important;
+  letter-spacing: .08em;
+}
+.home-tallinn .btn.btn-primary:hover,
+.home-tallinn .btn.btn-primary:focus,
+.home-tallinn .btn-primary:hover,
+.home-tallinn .btn-primary:focus {
+  background: #c4a15f !important;
+  border-color: #c4a15f !important;
+  color: #1a140c !important;
+  box-shadow: 0 8px 22px rgba(20, 36, 64, .22) !important;
+}
+.home-tallinn .btn-hero-secondary {
+  background: transparent !important;
+  border: 2px solid rgba(246, 241, 230, .85) !important;
+  color: #fff !important;
+  border-radius: 50px;
+  letter-spacing: .08em;
+}
+.home-tallinn .btn-hero-secondary:hover,
+.home-tallinn .btn-hero-secondary:focus {
+  background: var(--cream) !important;
+  color: var(--navy) !important;
+  border-color: var(--cream) !important;
+}
+
+.home-tallinn .hero-card {
+  background: rgba(246, 241, 230, .96);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 1.5rem 1.4rem 1.15rem;
+  box-shadow: 0 16px 40px rgba(6, 12, 24, .28);
+}
+.home-tallinn .hero-card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  color: var(--navy);
+}
+.home-tallinn .hero-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: walk;
+}
+.home-tallinn .hero-card-list li {
+  counter-increment: walk;
+  border-top: 1px solid var(--line);
+}
+.home-tallinn .hero-card-list a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: .85rem;
+  row-gap: .15rem;
+  padding: .85rem 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.home-tallinn .hero-card-list a::before {
+  content: counter(walk, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.home-tallinn .hero-card-list span {
+  display: block;
+  font-weight: 600;
+  color: var(--navy);
+}
+.home-tallinn .hero-card-list a:hover span,
+.home-tallinn .hero-card-list a:focus span {
+  color: #7a5a28;
+}
+
+.home-tallinn .probootstrap_section {
+  background: var(--cream);
+}
+.home-tallinn .probootstrap-section-heading {
+  color: var(--navy);
+}
+.home-tallinn .border-bottom:after {
+  background: var(--amber) !important;
+}
+.home-tallinn .section-intro {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0 auto;
+}
+
+.home-tallinn .place-card,
+.home-tallinn .note-card {
+  height: 100%;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: 14px;
+  padding: 1.45rem 1.35rem 1.35rem;
+  box-shadow: 0 1px 2px rgba(20, 36, 64, .04);
+}
+.home-tallinn .place-card-park { border-top-color: var(--amber); }
+.home-tallinn .place-card-yard { border-top-color: #6e7c62; }
+.home-tallinn .place-kicker {
+  margin: 0 0 .4rem;
+  color: #7a5a28;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.home-tallinn .place-card h3,
+.home-tallinn .note-card h3 {
+  color: var(--navy);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin-bottom: .6rem;
+}
+.home-tallinn .place-card p,
+.home-tallinn .note-card p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.home-tallinn .text-link {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-tallinn .text-link:hover,
+.home-tallinn .text-link:focus {
+  color: #7a5a28;
+}
+
+.home-tallinn .probootstrap-section-half .probootstrap-text {
+  background: #fffdf8;
+}
+.home-tallinn .probootstrap-section-half .probootstrap-text h2.heading {
+  color: var(--navy);
+  font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+}
+.home-tallinn .probootstrap-section-half .probootstrap-text p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.home-tallinn .probootstrap-section-half .probootstrap-image {
+  display: flex;
+  min-height: 0;
+}
+.home-tallinn .photo-figure {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy-deep);
+}
+.home-tallinn .photo-figure img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+.home-tallinn .photo-figure figcaption {
+  padding: .85rem 1.1rem 1rem;
+  color: var(--cream);
+  background: var(--navy-deep);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+.home-tallinn .notes-section {
+  background: var(--cream-deep) !important;
+}
+.home-tallinn .note-card {
+  border-top-width: 0;
+  padding-top: 1.3rem;
+}
+.home-tallinn .note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: .85rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--amber-bright);
+  font-size: 1.25rem;
+}
+.home-tallinn .note-card h3 {
+  font-size: 1.15rem;
+}
+.home-tallinn .note-card p {
+  margin-bottom: 0;
+}
+
+.home-tallinn #old-town,
+.home-tallinn #kadriorg,
+.home-tallinn #telliskivi,
+.home-tallinn #getting-here,
+.home-tallinn #before-you-wander,
+.home-tallinn #leave-a-gap {
+  scroll-margin-top: 5.5rem;
+}
+
+.home-tallinn footer.probootstrap_section {
+  background: var(--navy-deep) !important;
+}
+.home-tallinn footer.probootstrap_section a:hover {
+  color: var(--amber-bright);
+}
+.home-tallinn .footer-blurb {
+  color: #d9d0c0;
+  max-width: 38rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .home-tallinn .probootstrap-section-half .probootstrap-image {
+    align-self: stretch;
+  }
+  .home-tallinn .photo-figure {
+    flex: 1 1 auto;
+    min-height: 100%;
+  }
+  .home-tallinn .photo-figure img {
+    height: 0;
+    flex: 1 1 auto;
+    min-height: 220px;
+  }
+}
+@media (max-width: 767.98px) {
+  .home-tallinn .probootstrap-section-half .probootstrap-image {
+    height: auto;
+  }
+}
+@media (max-width: 991.98px) {
+  .home-tallinn .probootstrap-section-half .probootstrap-text .probootstrap-inner {
+    padding: 2.25rem 1.4rem;
+  }
+  .home-tallinn .hero-card {
+    margin-top: 1.5rem;
+  }
+  .home-tallinn .probootstrap-cover h1.heading {
+    max-width: none;
+  }
+}
+@media (max-width: 575.98px) {
+  .home-tallinn .probootstrap_navbar .navbar-brand {
+    letter-spacing: .06em;
+    font-size: .92rem;
+  }
+  .home-tallinn .probootstrap-cover {
+    padding-top: 6.25rem;
+  }
+  .home-tallinn .btn {
+    width: 100%;
+    text-align: center;
+  }
+  .home-tallinn .hero-actions {
+    flex-direction: column;
+  }
+}
+
+/* ============================================================
+   Centered content pages (guides, services, travel, contact)
+   Scoped via body.page-guides / .page-services / .page-travel / .page-contact.
+   ============================================================ */
+.home-tallinn.page-guides .probootstrap-cover .lead,
+.home-tallinn.page-services .probootstrap-cover .lead,
+.home-tallinn.page-travel .probootstrap-cover .lead,
+.home-tallinn.page-contact .probootstrap-cover .lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+.home-tallinn.page-guides .probootstrap_section .row,
+.home-tallinn.page-services .probootstrap_section .row,
+.home-tallinn.page-travel .probootstrap_section .row,
+.home-tallinn.page-contact .probootstrap_section .row {
+  justify-content: center;
+}
+.home-tallinn.page-guides .place-card,
+.home-tallinn.page-guides .note-card,
+.home-tallinn.page-services .place-card,
+.home-tallinn.page-services .note-card,
+.home-tallinn.page-travel .note-card,
+.home-tallinn.page-contact .note-card {
+  text-align: center;
+}
+.home-tallinn.page-travel .probootstrap-section-half .probootstrap-inner {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.home-tallinn.page-contact #section-contact {
+  text-align: center;
+}
+.home-tallinn.page-contact #section-contact .col-md-6 {
+  flex: 0 1 100%;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.home-tallinn.page-contact .probootstrap-contact-details {
+  text-align: center;
+}
+.home-tallinn.page-contact .probootstrap-contact-details li > span {
+  text-align: center;
+}
+.home-tallinn.page-contact #section-contact .probootstrap-form-box {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .probootstrap-animate,
+  .probootstrap-animated {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .probootstrap-thumbnail img,
+  .probootstrap-media,
+  .probootstrap-media .probootstrap-media-image,
+  .owl-carousel .probootstrap-slide,
+  .home-tallinn .skip-link {
+    transition: none !important;
+    animation: none !important;
+  }
+  .probootstrap-thumbnail:hover img,
+  .probootstrap-media:hover,
+  .probootstrap-media:hover .probootstrap-media-image {
+    transform: none !important;
+  }
+}
